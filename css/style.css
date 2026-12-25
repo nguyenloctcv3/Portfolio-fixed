@@ -205,6 +205,30 @@ header button:focus-visible {
   border-radius: 8px;
   border: 1px solid var(--border-color);
 }
+/* 2.3. Giới thiệu bản thân */
+.section-title {
+  font-size: 3.2rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 30px;
+  font-weight: 800;
+}
+
+.about-box {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  padding: 40px;
+  border-radius: 6px;
+}
+.about-desc {
+  font-size: 1.7rem;
+  color: var(--text-muted);
+  margin-bottom: 25px;
+}
+.about-details p {
+  font-size: 1.5rem;
+  margin-bottom: 12px;
+}
 /* TH1: Moblile */
 @media (width < 768px) {
   /* 2.1. Thanh menu */
@@ -236,6 +260,17 @@ header button:focus-visible {
     justify-content: center;
     flex-wrap: wrap;
   }
+  /* 2.3. Giới thiệu bản thân */
+  .section-title {
+    font-size: 2.4rem;
+    margin-bottom: 20px;
+  }
+  .about-box {
+    padding: 20px;
+  }
+  .about-desc {
+    font-size: 1.6rem;
+  }
 }
 /* TH2: Tablet  */
 @media (768px <= width < 1200px) {
@@ -258,6 +293,13 @@ header button:focus-visible {
   .hero-image img {
     width: 280px;
     height: 330px;
+  }
+  /* 2.3. Giới thiệu bản thân */
+  .section-title {
+    font-size: 2.8rem;
+  }
+  .about-box {
+    padding: 30px;
   }
 }
 /* Dùng chung cả mobile và tablet  */
