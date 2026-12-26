@@ -268,6 +268,111 @@ header button:focus-visible {
   height: 100%;
   background: var(--text-color);
 }
+/* 2.5. Dự án cá nhân */
+.project-filters {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+.filter-btn {
+  padding: 8px 18px;
+  font-size: 1.4rem;
+  background: transparent;
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+}
+.filter-btn:hover,
+.filter-btn:focus-visible,
+.filter-btn.active {
+  background: var(--text-color);
+  color: var(--bg-color);
+}
+.project-list {
+  display: grid;
+}
+.project-card {
+  display: flex;
+  flex-direction: column;
+  background: lightblue;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  /* Hổ trợ border-radius => tránh cho ảnh ko bị lòi ra ngoài */
+  overflow: hidden;
+}
+.project-card img {
+  filter: grayscale(100%);
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+.project-card:hover img {
+  filter: grayscale(0%);
+}
+.project-card:hover {
+  border-color: var(--text-muted);
+}
+.project-content {
+  background: var(--card-bg);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 20px;
+}
+.project-content h3 {
+  font-size: 1.9rem;
+  margin-bottom: 15px;
+}
+.project-content p {
+  font-size: 1.5rem;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+.project-content strong {
+  color: var(--text-color);
+}
+.project-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+}
+.project-card.is-hidden {
+  display: none;
+}
+#du-an dialog {
+  width: 90%;
+  max-width: 600px;
+  /* Hiện thanh cuộn dọc khi nôi dung quá dài */
+  overflow-y: auto;
+  margin: auto;
+  background: var(--card-bg);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 30px;
+}
+#du-an dialog h3 {
+  font-size: 2.2rem;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 15px;
+}
+#du-an dialog p {
+  margin-bottom: 15px;
+  color: var(--text-muted);
+}
+#du-an dialog strong {
+  color: var(--text-color);
+}
+#du-an dialog::backdrop {
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+}
+.btn-close-modal {
+  position: absolute;
+  bottom: 20px;
+  right: 30px;
+}
 /* TH1: Moblile */
 @media (width < 768px) {
   /* 2.1. Thanh menu */
@@ -321,6 +426,16 @@ header button:focus-visible {
   .skills-group h3 {
     font-size: 1.7rem;
   }
+  /* 2.5. Dự án cá nhân */
+  .project-filters {
+    flex-wrap: wrap;
+  }
+  .project-list {
+    grid-template-columns: 1fr;
+  }
+  .project-content {
+    padding: 15px;
+  }
 }
 /* TH2: Tablet  */
 @media (768px <= width < 1200px) {
@@ -363,6 +478,9 @@ header button:focus-visible {
   .skills-group h3 {
     font-size: 1.8rem;
   }
+  .project-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 /* Dùng chung cả mobile và tablet  */
 @media (width < 1200px) {
@@ -392,6 +510,12 @@ header button:focus-visible {
     display: block;
     padding: 12px 0;
   }
+  .project-list {
+    gap: 20px;
+  }
+  .project-actions {
+    flex-wrap: wrap;
+  }
 }
 
 /* TH3: Desktop */
@@ -399,6 +523,8 @@ header button:focus-visible {
   .menu-toggle {
     display: none;
   }
-  /* 2.2. Giới thiệu đầu trang */
-  /* Không cần vì thiết kế mặc định đã đủ */
+  .project-list {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+  }
 }
